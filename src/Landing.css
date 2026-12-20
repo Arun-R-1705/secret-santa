@@ -1,0 +1,273 @@
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 48px);
+  margin: 24px;
+  border-radius: 32px;
+  background:
+  radial-gradient(ellipse at 50% 75%, #a51d2d 0%, transparent 45%),
+  linear-gradient(135deg, #3b050b, #8b101d 55%, #4a0710);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(218, 180, 91, 0.35);
+}
+
+/* Decorative golden glow */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: rgba(218, 180, 91, 0.09);
+  filter: blur(100px);
+  left: 30%;
+  top: 25%;
+  pointer-events: none;
+}
+
+.nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36px 70px;
+}
+
+.logo {
+  font-family: "Berkshire Swash", cursive;
+  font-size: 2rem;
+  color: #e9c879;
+  text-shadow: 0 2px 15px rgba(218, 180, 91, 0.25);
+}
+
+.nav-btns {
+  display: flex;
+  gap: 14px;
+}
+
+.nav-btns button {
+  padding: 11px 25px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-weight: 600;
+}
+
+.ghost {
+  background: transparent;
+  color: #f5e7c1;
+  border: 1px solid rgba(218, 180, 91, 0.7);
+}
+
+.ghost:hover {
+  background: rgba(218, 180, 91, 0.12);
+  transform: translateY(-2px);
+}
+
+.solid {
+  background: linear-gradient(135deg, #f4df9e, #c99a42);
+  color: #102c20;
+  border: 1px solid #e8c77e;
+}
+
+.solid:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(218, 180, 91, 0.25);
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: "Berkshire Swash", cursive;
+  font-weight: 400;
+  font-size: clamp(4rem, 14vw, 13rem);
+  line-height: 1;
+  color: #f5dfaa;
+  text-shadow:
+    0 4px 0 #8b692e,
+    0 12px 35px rgba(0, 0, 0, 0.4);
+  animation: titleAppear 1s ease;
+}
+
+.santa {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -3rem;
+  transform: translateX(-50%);
+  font-size: clamp(12rem, 30vw, 26rem);
+  line-height: 1;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+  animation: santaFloat 4s ease-in-out infinite;
+}
+
+.gift-badge {
+  position: absolute;
+  z-index: 3;
+  left: 20%;
+  top: 60%;
+  width: 110px;
+  height: 110px;
+  border: 1px solid #d9b765;
+  color: #f5dfaa;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transform: rotate(-20deg);
+  font-family: "Berkshire Swash", cursive;
+  background: rgba(218, 180, 91, 0.08);
+  box-shadow: 0 0 30px rgba(218, 180, 91, 0.12);
+}
+
+.side {
+  position: absolute;
+  z-index: 3;
+  right: 8%;
+  top: 58%;
+  max-width: 320px;
+}
+
+.side h2 {
+  font-family: "Berkshire Swash", cursive;
+  font-weight: 400;
+  font-size: 2.2rem;
+  margin: 0 0 10px;
+  color: #f3d995;
+}
+
+.side p {
+  font-size: 0.95rem;
+  color: #d4e4d9;
+  line-height: 1.7;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: #e9c879;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+.cta {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f4df9e, #c99a42);
+  color: #102c20;
+  border: 1px solid #f8e4a8;
+  border-radius: 999px;
+  padding: 18px 48px;
+  font-family: "Berkshire Swash", cursive;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateX(-50%) scale(1.06);
+  box-shadow: 0 12px 35px rgba(218, 180, 91, 0.3);
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(110vh); }
+}
+
+@keyframes santaFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+@keyframes titleAppear {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    min-height: calc(100vh - 24px);
+    margin: 12px;
+    border-radius: 24px;
+  }
+
+  .nav {
+    padding: 24px 18px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .nav-btns {
+    gap: 8px;
+  }
+
+  .nav-btns button {
+    padding: 9px 15px;
+    font-size: 0.85rem;
+  }
+
+  .title {
+    margin-top: 35px;
+    font-size: clamp(3.5rem, 14vw, 6rem);
+  }
+
+  .gift-badge {
+    display: none;
+  }
+
+  .side {
+    left: 8%;
+    right: 8%;
+    top: auto;
+    bottom: 120px;
+    max-width: none;
+    text-align: center;
+  }
+
+  .side h2 {
+    font-size: 1.6rem;
+  }
+
+  .side p {
+    font-size: 0.85rem;
+  }
+
+  .santa {
+    font-size: 12rem;
+    bottom: 0;
+  }
+
+  .cta {
+    bottom: 25px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+}
